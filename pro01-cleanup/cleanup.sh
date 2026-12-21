@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# cleanup.sh — оставляет 2 последние версии myapp, остальные удаляет
 set -euo pipefail
 
 PASSWORD="${ART_PASSWORD:?Задайте переменную ART_PASSWORD}"
@@ -18,7 +17,6 @@ echo "Найдено версий: $total, оставляем последние
 to_delete=$(echo "$versions" | head -n "$((total - KEEP))")
 
 for v in $to_delete; do
-  # ВПИШИТЕ HTTP-метод удаления:
   curl -fsS -u "admin:$PASSWORD" -X DELETE -o /dev/null "$ART_URL/$REPO/myapp/$v/"
   echo "Удалено: $v"
 done
